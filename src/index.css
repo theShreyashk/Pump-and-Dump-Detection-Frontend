@@ -8,6 +8,9 @@
   --accent-green: #00FF88;
   --accent-red: #FF3333;
   --sidebar-bg: #0A0A0A;
+  --input-bg: rgba(255,255,255,0.05);
+  --border-color: rgba(255,255,255,0.1);
+  --card-inner-bg: rgba(255,255,255,0.02);
 }
 
 * {
@@ -771,4 +774,25 @@ body {
   text-align: center;
   margin-top: 15px;
   font-style: italic;
+}
+
+body.light-mode {
+  --bg-dark: #F5F5F7;
+  --card-bg: #FFFFFF;
+  --text-primary: #121212;
+  --text-secondary: #555555;
+  --sidebar-bg: #EAEAEA;
+  --input-bg: #FFFFFF;
+  --border-color: #DDDDDD;
+  --card-inner-bg: #F9F9F9;
+}
+
+body.light-mode .modern-table td {
+  background: rgba(0,0,0,0.02);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+body.light-mode .modern-table tr td:first-child,
+body.light-mode .modern-table tr td:last-child {
+  border-color: rgba(0,0,0,0.05);
 }

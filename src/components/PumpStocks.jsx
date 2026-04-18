@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Activity, TrendingUp, AlertTriangle, RefreshCw, ExternalLink, CheckCircle, Info, ShieldAlert, Newspaper } from 'lucide-react';
+import { API_URL } from '../api';
 
 export default function PumpStocks() {
   const [stocks, setStocks] = useState([]);
@@ -11,7 +12,7 @@ export default function PumpStocks() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch('http://localhost:8000/top-pump-stocks');
+      const response = await fetch(`${API_URL}/top-pump-stocks`);
       if (!response.ok) throw new Error('Failed to fetch pump stocks');
       const data = await response.json();
       setStocks(data.stocks || []);

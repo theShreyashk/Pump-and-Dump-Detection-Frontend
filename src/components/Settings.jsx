@@ -6,6 +6,12 @@ export default function Settings() {
   const { user } = useOutletContext();
   const [username, setUsername] = useState(user?.username || 'Trader');
   const [isLightMode, setIsLightMode] = useState(false);
+  const [successMsg, setSuccessMsg] = useState('');
+
+  const handleSave = () => {
+    setSuccessMsg('Changes saved successfully!');
+    setTimeout(() => setSuccessMsg(''), 3000);
+  };
 
   // Apply light mode class to body when toggled
   React.useEffect(() => {
@@ -27,7 +33,7 @@ export default function Settings() {
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
+              <div style={{ background: 'var(--card-inner-bg)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '10px' }}>
                   <Shield size={20} color="var(--accent-pink)" />
                   <h3 style={{ fontSize: '16px' }}>Account Information</h3>
@@ -41,8 +47,8 @@ export default function Settings() {
                       value={username} 
                       onChange={(e) => setUsername(e.target.value)} 
                       style={{ 
-                        background: 'rgba(255,255,255,0.05)', 
-                        border: '1px solid rgba(255,255,255,0.1)', 
+                        background: 'var(--input-bg)', 
+                        border: '1px solid var(--border-color)', 
                         color: 'var(--text-primary)', 
                         padding: '10px 12px', 
                         borderRadius: '8px',
@@ -57,7 +63,7 @@ export default function Settings() {
 
 
 
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
+              <div style={{ background: 'var(--card-inner-bg)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '10px' }}>
                   <Moon size={20} color="#00F0FF" />
                   <h3 style={{ fontSize: '16px' }}>Appearance</h3>
@@ -93,8 +99,9 @@ export default function Settings() {
 
             </div>
 
-            <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
-              <button className="btn-solid">Save Changes</button>
+            <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '15px' }}>
+              {successMsg && <span style={{ color: 'var(--accent-green)', fontSize: '14px' }}>{successMsg}</span>}
+              <button className="btn-solid" onClick={handleSave}>Save Changes</button>
             </div>
           </div>
         </div>

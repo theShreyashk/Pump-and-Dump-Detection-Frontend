@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Trash2 } from 'lucide-react';
+import { API_URL } from '../api';
 
 export default function Watchlist({ user }) {
   const [stock, setStock] = useState('');
@@ -10,7 +11,7 @@ export default function Watchlist({ user }) {
 
   const fetchWatchlist = async () => {
     try {
-      const response = await fetch('http://localhost:8000/watchlist');
+      const response = await fetch(`${API_URL}/watchlist`);
       const data = await response.json();
       setWatchlist(data);
     } catch (err) {
@@ -38,7 +39,7 @@ export default function Watchlist({ user }) {
     setMessage('');
 
     try {
-      const response = await fetch('http://localhost:8000/add-stock', {
+      const response = await fetch(`${API_URL}/add-stock`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -64,7 +65,7 @@ export default function Watchlist({ user }) {
 
   const handleDelete = async (targetStock, targetEmail) => {
     try {
-      const response = await fetch('http://localhost:8000/remove-stock', {
+      const response = await fetch(`${API_URL}/remove-stock`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

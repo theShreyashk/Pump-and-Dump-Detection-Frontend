@@ -5,6 +5,7 @@ import {
 import { Target, ExternalLink, Newspaper } from 'lucide-react';
 import RiskMeter from './RiskMeter';
 import ExplanationPanel from './ExplanationPanel';
+import { API_URL } from '../api';
 
 export default function MainDashboard() {
   const [stockSymbol, setStockSymbol] = useState('');
@@ -21,7 +22,7 @@ export default function MainDashboard() {
     setResult(null);
 
     try {
-      const response = await fetch(`http://localhost:8000/analyze?stock=${stockSymbol}`);
+      const response = await fetch(`${API_URL}/analyze?stock=${stockSymbol}`);
       if (!response.ok) {
         throw new Error(await response.text());
       }

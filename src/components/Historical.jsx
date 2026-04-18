@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Activity, TrendingUp, AlertTriangle, RefreshCw, Calendar, ExternalLink } from 'lucide-react';
+import { API_URL } from '../api';
 
 export default function Historical() {
   const [historicalStocks, setHistoricalStocks] = useState([]);
@@ -11,7 +12,7 @@ export default function Historical() {
     setLoadingHistorical(true);
     setHistoricalError('');
     try {
-      const response = await fetch(`http://localhost:8000/historical-pump-stocks?period=${period}`);
+      const response = await fetch(`${API_URL}/historical-pump-stocks?period=${period}`);
       if (!response.ok) throw new Error('Failed to fetch historical pump stocks');
       const data = await response.json();
       setHistoricalStocks(data.stocks || []);
@@ -124,6 +125,7 @@ export default function Historical() {
               </tbody>
             </table>
           )}
+        </div>
       </div>
     </div>
   );
